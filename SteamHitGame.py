@@ -117,7 +117,7 @@ while points > 0: # While their points are greater than 0
     2. Take your final guess""")
     choice = input ("[type 1 or 2]: ")
     while choice:
-        if int(choice) == 1:    #chose to get a hint
+        if choice.isdigit() and int(choice) == 1:    #chose to get a hint
             print(f"\nYour current points: {points}")
             print("""\t---------------------------------------------
             \t\t:::HINT OPTIONS:::
@@ -186,7 +186,7 @@ while points > 0: # While their points are greater than 0
                             if points < 1:
                                 choice = 3
                                 break
-                            else:   #solves error if selection was anything but a selection, or 'Back'.
+                            else:
                                 selection = input("Select another hint, or type 'Back': ")
                         else:   #There is physically no way for Python to reach this point. So I put an easter egg
                                 #The phrase is a reference to how in Source games if the game called for an audio id that didn't exist, it would play a sound of Dr. Kleiner saying the phrase. The audio version of the pink and black checker texture.
@@ -197,7 +197,7 @@ while points > 0: # While their points are greater than 0
             else: #When the player inputs 'Back', the game goes back to the previous screen
                 choice = 3
                 break
-        elif int(choice) == 2: #When the player chooses to decide
+        elif choice.isdigit() and int(choice) == 2: #When the player chooses to decide
             print("Make your final decision.")
             decision = input(f"Was {g_title} a hit? [y/n]: ")
             while decision: #sets the decision to a Boolean for coding perposes
